@@ -1,0 +1,262 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="CalculadoraMauiFracciones.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:CalculadoraMauiFracciones.ViewModels"
+    Title="Calculadora MVVM"
+    BackgroundColor="#172033">
+
+    <ContentPage.BindingContext>
+        <vm:CalculadoraViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,*,*,*,*,*"
+        ColumnDefinitions="*,*,*,*"
+        RowSpacing="10"
+        ColumnSpacing="10">
+
+        <!-- Pantalla -->
+
+        <Border
+            Grid.Row="0"
+            Grid.ColumnSpan="4"
+            Padding="15"
+            BackgroundColor="#F5F5F5"
+            Stroke="#D9D9D9"
+            StrokeShape="RoundRectangle 10">
+
+            <Label
+                Text="{Binding Display}"
+                FontSize="48"
+                TextColor="Black"
+                HorizontalTextAlignment="End"
+                VerticalTextAlignment="Center"
+                LineBreakMode="TailTruncation" />
+
+        </Border>
+
+        <!-- Primera fila -->
+
+        <Button
+            Grid.Row="1"
+            Grid.Column="0"
+            Text="C"
+            FontSize="24"
+            Command="{Binding ClearCommand}"
+            BackgroundColor="#FF6B6B"
+            TextColor="White"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="1"
+            Grid.Column="1"
+            Text="÷"
+            FontSize="24"
+            Command="{Binding OperatorCommand}"
+            CommandParameter="÷"
+            BackgroundColor="#4ECDC4"
+            TextColor="White"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="1"
+            Grid.Column="2"
+            Text="×"
+            FontSize="24"
+            Command="{Binding OperatorCommand}"
+            CommandParameter="×"
+            BackgroundColor="#4ECDC4"
+            TextColor="White"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="1"
+            Grid.Column="3"
+            Text="-"
+            FontSize="24"
+            Command="{Binding OperatorCommand}"
+            CommandParameter="-"
+            BackgroundColor="#4ECDC4"
+            TextColor="White"
+            CornerRadius="12" />
+
+        <!-- Segunda fila -->
+
+        <Button
+            Grid.Row="2"
+            Grid.Column="0"
+            Text="7"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="7"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="2"
+            Grid.Column="1"
+            Text="8"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="8"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="2"
+            Grid.Column="2"
+            Text="9"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="9"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="2"
+            Grid.Column="3"
+            Text="+"
+            FontSize="24"
+            Command="{Binding OperatorCommand}"
+            CommandParameter="+"
+            BackgroundColor="#4ECDC4"
+            TextColor="White"
+            CornerRadius="12" />
+
+        <!-- Tercera fila -->
+
+        <Button
+            Grid.Row="3"
+            Grid.Column="0"
+            Text="4"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="4"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="3"
+            Grid.Column="1"
+            Text="5"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="5"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="3"
+            Grid.Column="2"
+            Text="6"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="6"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="3"
+            Grid.Column="3"
+            Text="="
+            FontSize="24"
+            Command="{Binding EqualsCommand}"
+            BackgroundColor="#FFB347"
+            TextColor="White"
+            CornerRadius="12" />
+
+        <!-- Cuarta fila -->
+
+        <Button
+            Grid.Row="4"
+            Grid.Column="0"
+            Text="1"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="1"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="4"
+            Grid.Column="1"
+            Text="2"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="2"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="4"
+            Grid.Column="2"
+            Text="3"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="3"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="4"
+            Grid.Column="3"
+            Grid.RowSpan="2"
+            Text="="
+            FontSize="24"
+            Command="{Binding EqualsCommand}"
+            BackgroundColor="#FFB347"
+            TextColor="White"
+            CornerRadius="12"
+            IsVisible="False" />
+
+        <!-- Quinta fila -->
+
+        <Button
+            Grid.Row="5"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Text="0"
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="0"
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="5"
+            Grid.Column="2"
+            Text="."
+            FontSize="24"
+            Command="{Binding NumberCommand}"
+            CommandParameter="."
+            BackgroundColor="#95E1D3"
+            TextColor="Black"
+            CornerRadius="12" />
+
+        <Button
+            Grid.Row="5"
+            Grid.Column="3"
+            Text="="
+            FontSize="24"
+            Command="{Binding EqualsCommand}"
+            BackgroundColor="#FFB347"
+            TextColor="White"
+            CornerRadius="12" />
+
+    </Grid>
+
+</ContentPage>
